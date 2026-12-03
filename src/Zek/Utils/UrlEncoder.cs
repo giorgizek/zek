@@ -1,5 +1,5 @@
-﻿using System.Text;
-using Microsoft.AspNetCore.WebUtilities;
+﻿using System.Buffers.Text;
+using System.Text;
 
 namespace Zek.Utils
 {
@@ -13,7 +13,7 @@ namespace Zek.Utils
         {
             return string.IsNullOrEmpty(code)
                 ? code
-                : WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(code));
+                : Base64Url.EncodeToString(Encoding.UTF8.GetBytes(code));
         }
 
         public static string? Decode(string? code)
@@ -21,7 +21,7 @@ namespace Zek.Utils
             if (string.IsNullOrEmpty(code))
                 return code;
 
-            var buffer = WebEncoders.Base64UrlDecode(code);
+            var buffer = Base64Url.DecodeFromChars(code);
             var decoded = Encoding.UTF8.GetString(buffer, 0, buffer.Length);
 
             return decoded;
