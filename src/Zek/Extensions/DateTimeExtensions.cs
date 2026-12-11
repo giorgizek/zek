@@ -1,5 +1,4 @@
 ﻿using System.Globalization;
-using Microsoft.IdentityModel.Tokens;
 using Zek.Utils;
 
 namespace Zek.Extensions
@@ -49,7 +48,7 @@ namespace Zek.Extensions
         /// </summary>
         /// <param name="date">The date to convert.</param>
         /// <returns>The number of milliseconds since the Unix epoch.</returns>
-        public static long ToJavaScriptMilliseconds(this DateTime date) => (long)date.ToUniversalTime().Subtract(EpochTime.UnixEpoch).TotalMilliseconds;
+        public static long ToJavaScriptMilliseconds(this DateTime date) => (long)date.ToUniversalTime().Subtract(DateTime.UnixEpoch).TotalMilliseconds;
 
         /// <summary>
         /// Returns the same date rounded down to the start of the second.

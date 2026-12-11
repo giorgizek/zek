@@ -1,10 +1,9 @@
-﻿using System.IdentityModel.Tokens.Jwt;
-using System.Security.Claims;
+﻿using System.Security.Claims;
 using System.Reflection;
 using Zek.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Zek.Utils;
-using Microsoft.IdentityModel.Tokens;
+using Microsoft.IdentityModel.JsonWebTokens;
 
 namespace Zek.Extensions.Security.Claims
 {
@@ -94,11 +93,12 @@ namespace Zek.Extensions.Security.Claims
             ArgumentNullException.ThrowIfNull(principal);
 
             //this[JwtRegisteredClaimNames.Exp] = EpochTime.GetIntDate(expires.Value.ToUniversalTime());
-            var exp = principal.FindFirstValue(JwtRegisteredClaimNames.Exp);
+            var exp = principal.FindFirstValue("exp");//JwtRegisteredClaimNames.Exp
             if (string.IsNullOrEmpty(exp)) return null;
 
             if (!long.TryParse(exp, out var secondsSinceUnixEpoch)) return null;
-            return EpochTime.DateTime(secondsSinceUnixEpoch);
+            return Microsoft.IdentityModel.Tokens.EpochTime.DateTime(secondsSinceUnixEpoch);
+            //return DateTime.UnixEpoch.AddSeconds(secondsSinceUnixEpoch);
         }
 
         public static bool IsAuthorized<TController>(this ClaimsPrincipal user)
